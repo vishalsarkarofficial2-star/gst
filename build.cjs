@@ -2,6 +2,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const services = require('./site-data.json');
 const icons = {
+  funnel:'<path d="M3 4h18l-7 8v7l-4 2v-9z"/>',
+  payment:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   award:'<circle cx="12" cy="9" r="6"/><path d="m8 14-1 7 5-3 5 3-1-7m-6-5 1.5 1.5L15 7"/>',
   web:'<rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 9h18M7 6.5h.1M10 6.5h.1"/>',
@@ -36,6 +38,9 @@ const card = (s,p) => `<a class="servicecard" href="${p}services/${s.slug}.html"
 const cards = (ss,p='') => `<div class="cards">${ss.map(s=>card(s,p)).join('')}</div>`;
 const cta = (p='') => `<section class="wrap cta"><div><span class="eyebrow">LET’S TALK</span><h2>Have a project in mind?</h2><p>Share your requirements and let’s discuss the next steps.</p></div>${button(p+'contact.html','Contact me')}</section>`;
 function serviceEnquiry(s) {
+ if (s.slug === 'website-development') {
+  return `<aside class="service-lead-card gst-lead-card" id="service-enquiry"><div class="gst-form-heading"><h2>Get Free Consultation &amp; Start Your Website Project</h2><p>Fill in your details to request a callback about website development.</p></div><form class="service-enquiry-form gst-enquiry-form" action="/api/enquiries" method="post"><input type="hidden" name="service" value="${s.slug}"><label>Full Name<input name="name" autocomplete="name" placeholder="Enter full name" required maxlength="100"></label><label>Mobile Number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Enter a 10-digit mobile number" required></label><label>Email Address<input name="email" type="email" autocomplete="email" placeholder="Enter email address" maxlength="254" required></label><label>Project Details<textarea name="message" rows="1" placeholder="What website do you need?" maxlength="3000" required></textarea></label><button class="button" type="submit">Submit &amp; Get Callback ${icon('arrow')}</button><p class="note enquiry-status" aria-live="polite"></p><p class="lead-privacy"><span>✓ Free consultation</span><span>✓ No obligation</span></p></form></aside>`;
+ }
  if (s.slug === 'gst-registration') {
   const businessTypes = ['Proprietorship','Partnership','LLP','Private Limited Company','Public Limited Company','HUF','Other'];
   return `<aside class="service-lead-card gst-lead-card" id="service-enquiry"><div class="gst-form-heading"><h2>Get Free Consultation &amp; Start Your GST Application</h2><p>Fill in your details to request a callback about GST registration.</p></div><form class="service-enquiry-form gst-enquiry-form" action="/api/enquiries" method="post"><input type="hidden" name="service" value="${s.slug}"><input type="hidden" name="plan" value=""><p class="selected-plan" aria-live="polite" hidden></p><label>Full Name<input name="name" autocomplete="name" placeholder="Enter full name" required maxlength="100"></label><label>Mobile Number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Enter a 10-digit mobile number" required></label><label>Email Address<input name="email" type="email" autocomplete="email" placeholder="Enter email address" maxlength="254" required></label><label>Business Type<select name="businessType" required><option value="">Select business type</option>${businessTypes.map(type=>`<option value="${esc(type)}">${esc(type)}</option>`).join('')}</select></label><button class="button" type="submit">Submit &amp; Get Callback ${icon('arrow')}</button><p class="note enquiry-status" aria-live="polite"></p><p class="lead-privacy"><span>✓ Free consultation</span><span>✓ No obligation</span></p></form></aside>`;
@@ -95,6 +100,7 @@ for (const s of services) {
  const items=s.items.map(x=>`<li><span>✓</span>${esc(x)}</li>`).join('');
  const deliver=s.deliverables.map(x=>`<li>${esc(x)}</li>`).join('');
  const related=services.filter(x=>x.slug!==s.slug&&x.category===s.category).slice(0,3);
+ let websiteReviews = '';
  let body=`<section class="wrap section inner">${crumb('../',s.name)}<span class="eyebrow">${esc(s.category)}</span><h1>${esc(s.name)}</h1><p class="lead">${esc(s.intro)}</p>${button('../contact.html?service='+s.slug,'Discuss this service')}<div class="detailgrid"><article class="panel"><h2>What’s included</h2><ul class="checklist">${items}</ul></article><article class="panel"><h2>Typical deliverables</h2><ul class="bullets">${deliver}</ul></article></div><h2>How we get started</h2><div class="steps"><div><b>01</b><h3>Discuss</h3><p>Share your goals and current requirements.</p></div><div><b>02</b><h3>Plan</h3><p>Agree on scope, documents and next steps.</p></div><div><b>03</b><h3>Deliver</h3><p>Work through the agreed tasks and review progress.</p></div></div><p class="note">Scope and timelines depend on your requirements. Registration approval is decided by the relevant authority.</p></section>`;
  if (s.slug === 'gst-registration') {
   const gstDetails = `<section class="gst-content">
@@ -130,6 +136,42 @@ for (const s of services) {
   body = body.replace('<h2>How we get started</h2>', whyChoose + gstSteps + gstDocs + gstDetails + gstPackages + gstFaq + '<h2>How we get started</h2>');
   body = body.replace(/<h2>How we get started<\/h2><div class="steps">[\s\S]*?<\/div><p class="note">Scope and timelines/, '<p class="note">Scope and timelines');
  }
+ if (s.slug === 'website-development') {
+  const websitePlans = [
+   ['Starter Website','₹4,999',['Up to 5 pages','Responsive design','Contact form','Basic on-page SEO']],
+   ['Business Growth','₹9,999',['Up to 10 pages','Customised design','Lead enquiry forms','Analytics setup']],
+   ['Custom Quote','Custom Quote',['E-commerce or web apps','Custom features','Third-party integrations','Scope-based timeline']]
+  ];
+  const pricing = `<section class="website-pricing" aria-labelledby="website-pricing-title"><div class="specialties-heading"><h2 id="website-pricing-title">Transparent Packages</h2><p>Choose a starting point for your website project.</p></div><div class="website-pricing-grid">${websitePlans.map(([name,price,features],index)=>`<article class="website-plan ${index===1?'website-plan-featured':''}">${index===1?'<span class="website-plan-badge">Featured</span>':''}<h3>${esc(name)}</h3><p class="website-plan-price">${esc(price)}</p><ul>${features.map(feature=>`<li>${esc(feature)}</li>`).join('')}</ul><a class="plan-button" href="#service-enquiry" data-website-plan="${esc(name)}">${index===2?'Request Quote':'Choose Plan'}</a></article>`).join('')}</div><p class="note">Final scope, hosting and any third-party costs will be discussed before work begins.</p></section>`;
+  const projectStages = [
+   ['pin','Discovery','Discuss goals and requirements.'],
+   ['web','UI/UX Design','Plan the layout and user experience.'],
+   ['code','Development','Build and review the website.'],
+   ['growth','Launch & Support','Prepare for launch and handover.']
+  ];
+  const clientProjects = [
+   {name:'Akshay B2B Solutions',image:'../assets/akshay-b2b-homepage.png',url:'https://akshayb2bsolutions.com/',category:'Website Development',description:'A business registration and tax services website.'},
+   {name:'Suruchi Food Training',image:'../assets/suruchi-food-training-homepage.png',url:'https://vishalsarkarofficial2-star.github.io/suruchifoodtraining-1.0/',category:'Food Training Website',description:'A culinary training website featuring cooking classes, workshops and class enquiries.'},
+   {name:'Darjeeling Trails',image:'../assets/darjeeling-trails-homepage.png',url:'https://demobyvishal-debug.github.io/travel/',category:'Travel Website',description:'A travel website showcasing Darjeeling destinations, holiday packages and trip planning.'},
+   {name:'Astro Ankush Ji',image:'../assets/astro-ankush-ji-homepage.png',url:'https://demobyvishal-debug.github.io/astrologi/',category:'Astrology Website',description:'An astrology consultation website presenting services, booking options and FAQs.'}
+  ];
+  const sampleReviews = [
+   [5,'The homepage presents business registration services with clear navigation and prominent consultation options.'],
+   [5,'The warm visual style introduces cooking classes and makes the booking options easy to spot.'],
+   [4,'The travel imagery creates a strong first impression, with trip planning placed near the top.'],
+   [5,'The distinctive astrology theme brings the consultation options and service information together.']
+  ];
+  websiteReviews = `<section class="wrap website-reviews" aria-labelledby="website-reviews-title">
+  <div class="specialties-heading"><h2 id="website-reviews-title">Project Ratings &amp; Reviews</h2><p>Illustrative ratings and review drafts. Replace with client-approved feedback before publishing.</p></div>
+  <div class="review-carousel"><div class="review-track" tabindex="0" aria-label="Project review carousel">
+  ${clientProjects.map((project,index)=>{
+    const [rating,review]=sampleReviews[index]||[0,'Review draft pending.'];
+
+    return `<article class="review-card"><div class="review-stars" aria-label="Sample rating: ${rating} out of 5"><span aria-hidden="true">${'★'.repeat(rating)}${'☆'.repeat(5-rating)}</span> <b>${rating}/5</b></div><p>${esc(review)}</p><h3>${esc(project.name)}</h3><a href="${esc(project.url)}" target="_blank" rel="noopener">Visit website ${icon('arrow')}</a></article>`;
+  }).join('')}</div><div class="review-controls"><button type="button" data-review-prev aria-label="Previous review">←</button><span class="review-position" aria-live="polite">1 / ${clientProjects.length}</span><button type="button" data-review-next aria-label="Next review">→</button></div></div></section>`;
+  const showcase = `<section class="website-showcase" aria-labelledby="showcase-title"><div class="specialties-heading"><h2 id="showcase-title">How We Build Your Success</h2><p>From the first conversation to launch and support.</p></div><ol class="showcase-stages">${projectStages.map(([symbol,title,description],index)=>`<li><span class="stage-icon">${icon(symbol)}</span><strong>0${index+1} / ${esc(title)}</strong><p>${esc(description)}</p></li>`).join('')}</ol><div class="showcase-projects">${clientProjects.map(project=>`<article class="showcase-project"><a class="showcase-image" href="${esc(project.url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(project.name)} website"><img src="${esc(project.image)}" alt="${esc(project.name)} homepage screenshot" loading="lazy"></a><div class="showcase-project-copy"><span class="showcase-category">${esc(project.category)}</span><h3>${esc(project.name)}</h3><p>${esc(project.description)}</p><a href="${esc(project.url)}" target="_blank" rel="noopener">Visit website ${icon('arrow')}</a></div></article>`).join('')}</div></section>`;
+  body = body.replace('<p class="note">Scope and timelines depend', pricing + showcase + '<p class="note">Scope and timelines depend');
+ }
  let serviceVideo = '';
  if (s.slug === 'website-development' || s.slug === 'gst-registration') {
   const videoFile = s.slug === 'gst-registration' ? 'gst-registration-ad2.mp4' : 'website-development-video.mp4';
@@ -137,15 +179,37 @@ for (const s of services) {
  }
  const intro = `<span class="eyebrow">${esc(s.category)}</span><h1>${esc(s.name)}</h1><p class="lead">${esc(s.intro)}</p>${button('../contact.html?service='+s.slug,'Discuss this service')}`;
  const leadCopy = `<div class="service-lead-copy"><span class="eyebrow">${esc(s.category)}</span><h1>${esc(s.name)}</h1><p class="lead">${esc(s.intro)}</p><ul class="service-highlights">${s.items.slice(0,3).map(item=>`<li>${esc(item)}</li>`).join('')}</ul>${button('#service-enquiry','Enquire now')}</div>`;
- if (s.slug === 'gst-registration') {
-  body = body.replace(intro, `<div class="service-lead-hero gst-lead-hero">${leadCopy}${serviceVideo}</div><div class="service-form-below gst-form-below">${serviceEnquiry(s)}</div>`);
+ const specializedServices = `<section class="website-specialties" aria-labelledby="specialties-title"><div class="specialties-heading"><h2 id="specialties-title">Our Specialized Services</h2><p>Website development solutions tailored to your business goals.</p></div><div class="specialties-grid">${[
+  ['shop','Shopify & E-Commerce','Online storefronts, product catalogues and checkout setup.'],
+  ['web','WordPress & Business Sites','Business websites, blogs and content management.'],
+  ['code','Custom Code & Web Apps','Bespoke web applications built around your workflow.'],
+  ['crm','UI/UX Redesign & Speed','Improve usability, mobile layouts and page performance.'],
+  ['funnel','Landing Pages & Funnels','Focused landing pages for campaigns and enquiries.'],
+  ['payment','API & Payment Integration','Connect payment providers and business tools.']
+ ].map(([symbol,title,description])=>`<article class="specialty-card"><span class="specialty-icon">${icon(symbol)}</span><div><h3>${esc(title)}</h3><p>${esc(description)}</p></div></article>`).join('')}</div></section>`;
+ if (s.slug === 'gst-registration' || s.slug === 'website-development') {
+  body = body.replace(intro, `<div class="service-lead-hero gst-lead-hero">${leadCopy}${serviceVideo}</div><div class="service-form-below gst-form-below">${serviceEnquiry(s)}</div>${s.slug==='website-development'?specializedServices:''}`);
  } else {
   body = body.replace(intro, `<div class="service-lead-hero ${serviceVideo?'has-video':''}">${leadCopy}${serviceEnquiry(s)}${serviceVideo}</div>`);
  }
+ if (s.slug === 'website-development') {
+  const questions = [
+   ['How long does a typical website project take?','Timing depends on the number of pages, features, content and feedback. We can discuss a project timeline after reviewing your requirements.'],
+   ['Do you provide post-launch maintenance and support?','Yes, ongoing updates and maintenance can be arranged. We will agree on the scope and support period before starting.'],
+   ['Can you redesign our existing WordPress or Shopify site?','Yes. I can review your current site and discuss improvements to its layout, content and user experience.'],
+   ['Will my website be mobile-friendly and SEO-optimised?','The design will adapt to mobile, tablet and desktop screens. Basic on-page SEO can be included in the agreed project scope.']
+  ];
+  body += websiteReviews + `<section class="wrap website-faq" aria-labelledby="website-faq-title"><h2 id="website-faq-title">Frequently Asked Questions</h2><div class="website-faq-list">${questions.map(([question,answer])=>`<details><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`).join('')}</div></section>`;
+ }
  if (related.length) body+=`<section class="wrap section"><h2>Related services</h2>${cards(related,'../')}</section>`;
  if (s.slug === 'gst-registration') body = `<div class="gst-page">${body}</div>`;
+ if (s.slug === 'website-development') body = `<div class="website-page">${body}</div>`;
  page('services/'+s.slug+'.html',s.name,body+cta('../'),'../');
 }
 page('portfolio.html','Portfolio',`<section class="wrap section inner">${crumb('','Portfolio')}<span class="eyebrow">SELECTED WORK</span><h1>Portfolio</h1><p class="lead">A look at a website I built for a client.</p><div class="projectcard"><a class="project-shot" href="https://akshayb2bsolutions.com/" target="_blank" rel="noopener" aria-label="Visit Akshay B2B Solutions"><img src="assets/akshay-b2b-homepage.png" alt="Akshay B2B Solutions website homepage screenshot" width="1882" height="911" loading="lazy"></a><div><span class="eyebrow">WEBSITE DEVELOPMENT</span><h2>Akshay B2B Solutions</h2><p>A website presenting business registration and tax services to prospective clients.</p><a class="button" href="https://akshayb2bsolutions.com/" target="_blank" rel="noopener">Visit website ${icon('arrow')}</a></div></div></section>${cta()}`,'','portfolio.html');
 page('about.html','About',`<section class="wrap section inner">${crumb('','About')}<span class="eyebrow">ABOUT ME</span><h1>Vishal Sarkar</h1><p class="lead">Independent freelancer based in Mathabhanga, Cooch Behar, West Bengal.</p><div class="detailgrid"><article class="panel"><h2>What I do</h2><p>I help businesses build their digital presence through websites, mobile apps, CRM and custom software. I also offer digital marketing, marketplace management and registration assistance.</p><a class="textlink" href="services.html">Explore services ${icon('arrow')}</a></article><article class="panel"><h2>Business details</h2><p>Proprietorship</p><p>GSTIN · 19UEBPS4035G1ZY</p><p>Udyam · UDYAM-WB-05-0059217</p><p>Trade licence available</p></article></div></section>${cta()}`,'','about.html');
 page('contact.html','Contact',`<section class="wrap section inner">${crumb('','Contact')}<span class="eyebrow">GET IN TOUCH</span><h1>Let’s discuss your project</h1><p class="lead">Tell me what you need or contact me directly.</p><div class="detailgrid contactgrid"><article class="panel"><h2>Contact details</h2><div class="contactitem">${icon('phonecall')}<div><b>Phone</b><a href="tel:+919907537245">+91 99075 37245</a><a href="tel:+919907994968">+91 99079 94968</a></div></div><div class="contactitem">${icon('mail')}<div><b>Email</b><a href="mailto:vishalsarkar.info@gamil.com">vishalsarkar.info@gamil.com</a></div></div><div class="contactitem">${icon('pin')}<div><b>Address</b><p>Mathabhanga, Cooch Behar, West Bengal 735303</p></div></div></article><article class="panel"><h2>Project enquiry</h2><form id="enquiry"><label>Your name<input name="name" required autocomplete="name"></label><label>Email or phone<input name="contact" required></label><label>Service<select name="service"><option value="">Select a service</option>${services.map(s=>`<option value="${s.slug}">${esc(s.name)}</option>`).join('')}</select></label><label>Project details<textarea name="message" rows="4" required></textarea></label><button class="button" type="submit">Prepare email ${icon('arrow')}</button><p class="note" id="formstatus" aria-live="polite">This opens your email app with the enquiry filled in.</p></form></article></div></section>`,'','contact.html');
+
+
+
+

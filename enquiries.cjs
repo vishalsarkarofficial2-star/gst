@@ -7,6 +7,6 @@ if (!fs.existsSync(databasePath)) {
   process.exit(0);
 }
 const db = new DatabaseSync(databasePath,{readOnly:true});
-const rows = db.prepare('SELECT id,created_at,service,name,phone,email,message FROM enquiries ORDER BY id DESC').all();
+const rows = db.prepare('SELECT id,created_at,service,name,phone,email,message,status FROM enquiries ORDER BY id DESC').all();
 console.log(JSON.stringify(rows,null,2));
 db.close();

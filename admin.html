@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Dashboard | Vishal Sarkar</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/admin.js"></script>
+</head>
+<body class="admin-page">
+<header class="header"><div class="wrap admin-top"><a class="brand" href="index.html"><span class="brandmark">VS<span>.</span></span><span>Vishal Sarkar<small>Admin Dashboard</small></span></a><a class="admin-back" href="index.html">Back to website</a></div></header>
+<main class="wrap admin-wrap">
+<div class="admin-intro"><span class="eyebrow">PRIVATE AREA</span><h1>Enquiry Dashboard</h1><p>Review and manage service enquiries.</p></div>
+<p class="admin-notice" id="admin-notice" role="status" aria-live="polite"></p>
+<section class="admin-login panel" id="admin-login"><h2>Admin sign in</h2><p>Enter your dashboard password to view enquiries.</p><form id="admin-login-form"><label>Admin password<input name="password" type="password" autocomplete="current-password" minlength="12" required></label><button class="button" type="submit">Sign in</button></form></section>
+<section class="admin-dashboard" id="admin-dashboard" hidden>
+<div class="admin-toolbar">
+<label>Search enquiries<input id="admin-search" type="search" placeholder="Name, phone, email or service"></label>
+<label>Filter by status<select id="admin-status-filter"><option value="">All statuses</option><option>New</option><option>In progress</option><option>Waiting for client</option><option>Completed</option><option>Closed</option></select></label>
+<a class="button" href="/api/admin/export.csv">Download CSV</a>
+<button class="button secondary" id="admin-logout" type="button">Sign out</button>
+</div>
+<p class="admin-count" id="admin-count" aria-live="polite"></p>
+<div class="admin-table-wrap"><table><thead><tr><th>Received</th><th>Client</th><th>Service</th><th>Enquiry</th><th>Status</th></tr></thead><tbody id="admin-enquiries"></tbody></table></div>
+<p class="admin-empty" id="admin-empty" hidden>No enquiries match this filter.</p>
+</section>
+</main>
+</body>
+</html>

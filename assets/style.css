@@ -362,57 +362,223 @@ p,a,li{overflow-wrap:break-word}
 @media(max-width:640px){.gst-faq{margin:24px 0;border-radius:12px}.gst-faq-list summary{font-size:15px}}
 
 /* GST registration page: responsive layout and typography */
-.gst-page{font-size:1rem;line-height:1.6}
-.gst-page .wrap{width:min(1200px,calc(100% - clamp(32px,8vw,80px)))}
-.gst-page .inner{padding-top:clamp(20px,3vw,38px)}
-.gst-page .crumb{margin-bottom:clamp(18px,3vw,32px)}
-.gst-page .gst-lead-hero{gap:clamp(20px,4vw,60px);margin-bottom:clamp(22px,3vw,38px)}
-.gst-page .service-lead-copy h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.08;overflow-wrap:normal}
-.gst-page .lead{font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.6}
-.gst-page .service-highlights li{font-size:clamp(.75rem,1.1vw,.875rem)}
-.gst-page .video-frame video{width:100%;height:auto;aspect-ratio:16/9;max-height:none}
-.gst-page .gst-form-below{margin-bottom:clamp(24px,4vw,42px)}
-.gst-page .gst-form-heading h2,.gst-page .gst-steps h2,.gst-page .gst-documents>h2,.gst-page .gst-packages>h2,.gst-page .why-choose>h2,.gst-page .gst-faq h2,.gst-page .gst-content h2,.gst-page .panel h2{font-size:clamp(1.45rem,2.7vw,2.2rem);line-height:1.2}
-.gst-page .gst-form-heading p,.gst-page .why-grid p,.gst-page .gst-steps-grid p,.gst-page .gst-doc-grid ul,.gst-page .package-grid p,.gst-page .checklist,.gst-page .bullets,.gst-page .gst-faq-list p{font-size:clamp(.9375rem,1.25vw,1rem);line-height:1.6}
-.gst-page .why-grid,.gst-page .gst-steps-grid,.gst-page .gst-doc-grid,.gst-page .package-grid{gap:clamp(12px,1.5vw,20px)}
-.gst-page .why-grid h3,.gst-page .gst-steps-grid h3,.gst-page .gst-doc-grid h3,.gst-page .package-grid h3{font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.3}
-.gst-page .gst-enquiry-form input,.gst-page .gst-enquiry-form select{font-size:1rem;min-height:46px}
-.gst-page .gst-enquiry-form label{font-size:.9375rem}
-.gst-page .plan-button,.gst-page .gst-faq-list summary{min-height:44px}
-.gst-page .plan-button{display:flex;align-items:center;justify-content:center}
-.gst-page .plan-price{flex-wrap:wrap}
-.gst-page .note{font-size:.875rem;line-height:1.55}
+:is(.gst-page,.website-page){font-size:1rem;line-height:1.6}
+:is(.gst-page,.website-page) .wrap{width:min(1200px,calc(100% - clamp(32px,8vw,80px)))}
+:is(.gst-page,.website-page) .inner{padding-top:clamp(20px,3vw,38px)}
+:is(.gst-page,.website-page) .crumb{margin-bottom:clamp(18px,3vw,32px)}
+:is(.gst-page,.website-page) .gst-lead-hero{gap:clamp(20px,4vw,60px);margin-bottom:clamp(22px,3vw,38px)}
+:is(.gst-page,.website-page) .service-lead-copy h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.08;overflow-wrap:normal}
+:is(.gst-page,.website-page) .lead{font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.6}
+:is(.gst-page,.website-page) .service-highlights li{font-size:clamp(.75rem,1.1vw,.875rem)}
+:is(.gst-page,.website-page) .video-frame video{width:100%;height:auto;aspect-ratio:16/9;max-height:none}
+:is(.gst-page,.website-page) .gst-form-below{margin-bottom:clamp(24px,4vw,42px)}
+:is(.gst-page,.website-page) .gst-form-heading h2,:is(.gst-page,.website-page) .gst-steps h2,:is(.gst-page,.website-page) .gst-documents>h2,:is(.gst-page,.website-page) .gst-packages>h2,:is(.gst-page,.website-page) .why-choose>h2,:is(.gst-page,.website-page) .gst-faq h2,:is(.gst-page,.website-page) .gst-content h2,:is(.gst-page,.website-page) .panel h2{font-size:clamp(1.45rem,2.7vw,2.2rem);line-height:1.2}
+:is(.gst-page,.website-page) .gst-form-heading p,:is(.gst-page,.website-page) .why-grid p,:is(.gst-page,.website-page) .gst-steps-grid p,:is(.gst-page,.website-page) .gst-doc-grid ul,:is(.gst-page,.website-page) .package-grid p,:is(.gst-page,.website-page) .checklist,:is(.gst-page,.website-page) .bullets,:is(.gst-page,.website-page) .gst-faq-list p{font-size:clamp(.9375rem,1.25vw,1rem);line-height:1.6}
+:is(.gst-page,.website-page) .why-grid,:is(.gst-page,.website-page) .gst-steps-grid,:is(.gst-page,.website-page) .gst-doc-grid,:is(.gst-page,.website-page) .package-grid{gap:clamp(12px,1.5vw,20px)}
+:is(.gst-page,.website-page) .why-grid h3,:is(.gst-page,.website-page) .gst-steps-grid h3,:is(.gst-page,.website-page) .gst-doc-grid h3,:is(.gst-page,.website-page) .package-grid h3{font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.3}
+:is(.gst-page,.website-page) .gst-enquiry-form input,:is(.gst-page,.website-page) .gst-enquiry-form select{font-size:1rem;min-height:46px}
+:is(.gst-page,.website-page) .gst-enquiry-form label{font-size:.9375rem}
+:is(.gst-page,.website-page) .plan-button,:is(.gst-page,.website-page) .gst-faq-list summary{min-height:44px}
+:is(.gst-page,.website-page) .plan-button{display:flex;align-items:center;justify-content:center}
+:is(.gst-page,.website-page) .plan-price{flex-wrap:wrap}
+:is(.gst-page,.website-page) .note{font-size:.875rem;line-height:1.55}
 @media(min-width:1101px){
-  .gst-page .gst-enquiry-form{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
-  .gst-page .gst-lead-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  :is(.gst-page,.website-page) .gst-enquiry-form{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+  :is(.gst-page,.website-page) .gst-lead-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
 }
 @media(min-width:761px) and (max-width:1100px){
-  .gst-page .gst-enquiry-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
-  .gst-page .gst-enquiry-form .button{grid-column:1/-1;justify-self:start}
-  .gst-page .gst-lead-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy video"}
-  .gst-page .why-grid,.gst-page .gst-doc-grid,.gst-page .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .gst-page .why-grid article{flex-direction:row}
+  :is(.gst-page,.website-page) .gst-enquiry-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+  :is(.gst-page,.website-page) .gst-enquiry-form .button{grid-column:1/-1;justify-self:start}
+  :is(.gst-page,.website-page) .gst-lead-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy video"}
+  :is(.gst-page,.website-page) .why-grid,:is(.gst-page,.website-page) .gst-doc-grid,:is(.gst-page,.website-page) .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(.gst-page,.website-page) .why-grid article{flex-direction:row}
 }
 @media(max-width:760px){
-  .gst-page .gst-lead-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "video"}
-  .gst-page .service-lead-copy>.button{display:inline-flex;margin-top:8px}
-  .gst-page .why-grid,.gst-page .gst-steps-grid,.gst-page .gst-doc-grid,.gst-page .package-grid,.gst-page .detailgrid{grid-template-columns:minmax(0,1fr)}
-  .gst-page .why-grid article{flex-direction:row}
-  .gst-page .gst-enquiry-form{grid-template-columns:minmax(0,1fr);gap:12px}
-  .gst-page .gst-enquiry-form .button{width:100%;white-space:normal}
-  .gst-page .gst-form-heading{text-align:left}
-  .gst-page .gst-enquiry-form .lead-privacy{justify-content:flex-start;gap:8px 14px}
-  .gst-page .gst-lead-card,.gst-page .gst-steps,.gst-page .gst-faq,.gst-page .panel{padding:clamp(16px,4vw,24px)}
-  .gst-page .gst-faq-list summary{padding:10px 0}
+  :is(.gst-page,.website-page) .gst-lead-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "video"}
+  :is(.gst-page,.website-page) .service-lead-copy>.button{display:inline-flex;margin-top:8px}
+  :is(.gst-page,.website-page) .why-grid,:is(.gst-page,.website-page) .gst-steps-grid,:is(.gst-page,.website-page) .gst-doc-grid,:is(.gst-page,.website-page) .package-grid,:is(.gst-page,.website-page) .detailgrid{grid-template-columns:minmax(0,1fr)}
+  :is(.gst-page,.website-page) .why-grid article{flex-direction:row}
+  :is(.gst-page,.website-page) .gst-enquiry-form{grid-template-columns:minmax(0,1fr);gap:12px}
+  :is(.gst-page,.website-page) .gst-enquiry-form .button{width:100%;white-space:normal}
+  :is(.gst-page,.website-page) .gst-form-heading{text-align:left}
+  :is(.gst-page,.website-page) .gst-enquiry-form .lead-privacy{justify-content:flex-start;gap:8px 14px}
+  :is(.gst-page,.website-page) .gst-lead-card,:is(.gst-page,.website-page) .gst-steps,:is(.gst-page,.website-page) .gst-faq,:is(.gst-page,.website-page) .panel{padding:clamp(16px,4vw,24px)}
+  :is(.gst-page,.website-page) .gst-faq-list summary{padding:10px 0}
 }
 @media(min-width:541px) and (max-width:760px){
-  .gst-page .gst-enquiry-form{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .gst-page .gst-enquiry-form .button{grid-column:1/-1;width:auto;justify-self:start}
-  .gst-page .gst-doc-grid,.gst-page .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(.gst-page,.website-page) .gst-enquiry-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(.gst-page,.website-page) .gst-enquiry-form .button{grid-column:1/-1;width:auto;justify-self:start}
+  :is(.gst-page,.website-page) .gst-doc-grid,:is(.gst-page,.website-page) .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:360px){
-  .gst-page .wrap{width:calc(100% - 24px)}
-  .gst-page .service-lead-copy h1{font-size:1.9rem}
-  .gst-page .why-grid article{gap:9px;padding:12px}
-  .gst-page .why-icon{width:32px;height:32px}
+  :is(.gst-page,.website-page) .wrap{width:calc(100% - 24px)}
+  :is(.gst-page,.website-page) .service-lead-copy h1{font-size:1.9rem}
+  :is(.gst-page,.website-page) .why-grid article{gap:9px;padding:12px}
+  :is(.gst-page,.website-page) .why-icon{width:32px;height:32px}
 }
+
+
+.website-page .gst-enquiry-form textarea{width:100%;min-width:0;min-height:46px;height:46px;font-size:1rem;background:white;resize:vertical}
+@media(max-width:760px){
+  .website-page .gst-enquiry-form textarea{min-height:76px;height:76px}
+}
+
+.website-specialties{margin:clamp(24px,4vw,48px) 0}
+.specialties-heading{text-align:center;margin-bottom:clamp(16px,2.5vw,28px)}
+.specialties-heading h2{font-size:clamp(1.6rem,3vw,2.5rem);margin:0 0 6px;color:var(--navy)}
+.specialties-heading p{font-size:clamp(1rem,1.5vw,1.125rem);margin:0;line-height:1.55}
+.specialties-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.specialty-card{display:flex;align-items:flex-start;gap:clamp(10px,1.3vw,18px);padding:clamp(16px,2vw,25px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(17,46,79,.04);min-width:0}
+.specialty-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;background:#eaf2fa;border-radius:10px;color:var(--accent)}
+.specialty-icon .icon{width:22px;height:22px}
+.specialty-card h3{font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.3;margin:0 0 5px;color:var(--navy)}
+.specialty-card p{font-size:clamp(.9375rem,1.2vw,1rem);line-height:1.55;margin:0;color:#52647a}
+@media(max-width:1000px){.specialties-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .specialties-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .specialty-card{padding:15px;gap:12px;border-radius:12px}
+  .specialty-icon{width:38px;height:38px}
+  .specialties-heading{text-align:left}
+}
+
+.website-pricing{margin:clamp(28px,4vw,52px) 0}
+.website-pricing .specialties-heading h2{font-size:clamp(1.6rem,3vw,2.5rem);margin:0 0 6px}
+.website-pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);align-items:stretch}
+.website-plan{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(18px,2.3vw,30px);border:1px solid #d7e3ed;border-radius:15px;background:white;box-shadow:0 6px 18px rgba(17,46,79,.05)}
+.website-plan-featured{border:2px solid var(--accent);background:#f0f6fb}
+.website-plan-badge{display:inline-block;background:var(--navy);color:white;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:650;margin-bottom:10px}
+.website-plan h3{font-size:clamp(1.15rem,1.8vw,1.5rem);margin:0 0 8px}
+.website-plan-price{font-size:clamp(1.65rem,2.6vw,2.3rem);font-weight:750;line-height:1.2;color:var(--navy);margin:0 0 12px}
+.website-plan ul{list-style:none;padding:0;margin:0 0 20px;color:#41566e}
+.website-plan li{padding:4px 0;font-size:1rem}
+.website-plan li:before{content:"✓";color:var(--accent);font-weight:700;margin-right:9px}
+.website-plan .plan-button{margin-top:auto;min-height:44px;display:flex;align-items:center;justify-content:center}
+.website-plan-featured .plan-button{background:var(--navy);color:white;border-color:var(--navy)}
+.website-pricing>.note{margin:12px 0 0}
+@media(max-width:850px){.website-pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.website-pricing-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Website service sections use the studio colour palette */
+.website-specialties,.website-pricing{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:clamp(16px,2.5vw,32px);
+}
+.website-specialties .specialties-heading h2,.website-pricing .specialties-heading h2{color:var(--navy)}
+.website-specialties .specialties-heading p,.website-pricing .specialties-heading p,.website-pricing>.note{color:var(--muted)}
+.website-specialties .specialty-card,.website-pricing .website-plan{
+  background:var(--white);
+  border-color:var(--line);
+  box-shadow:0 5px 16px rgba(17,46,79,.06);
+}
+.website-specialties .specialty-icon{background:var(--bg);border:1px solid var(--line);color:var(--accent)}
+.website-specialties .specialty-card h3,.website-pricing .website-plan h3,.website-pricing .website-plan-price{color:var(--navy)}
+.website-specialties .specialty-card p,.website-pricing .website-plan ul{color:var(--muted)}
+.website-pricing .website-plan .plan-button{color:var(--accent);border-color:var(--accent);background:var(--white)}
+.website-pricing .website-plan-featured{background:var(--navy);border-color:var(--navy)}
+.website-pricing .website-plan-featured h3,.website-pricing .website-plan-featured .website-plan-price,.website-pricing .website-plan-featured ul,.website-pricing .website-plan-featured li:before{color:var(--white)}
+.website-pricing .website-plan-featured .website-plan-badge{background:var(--accent);color:var(--white)}
+.website-pricing .website-plan-featured .plan-button{background:var(--white);color:var(--navy);border-color:var(--white)}
+.website-pricing .website-plan .plan-button:hover,.website-pricing .website-plan .plan-button:focus-visible{background:var(--accent);color:var(--white);border-color:var(--accent)}
+@media(max-width:600px){.website-specialties,.website-pricing{border-radius:13px;padding:14px}}
+
+.website-showcase{margin:clamp(28px,4vw,52px) 0;padding:clamp(16px,2.5vw,32px);border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.showcase-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:clamp(20px,3vw,34px) 0}
+.showcase-stages li{position:relative;text-align:center;min-width:0}
+.showcase-stages li:not(:last-child):after{content:"";position:absolute;top:21px;left:calc(50% + 29px);width:calc(100% + 16px - 58px);border-top:2px dotted var(--line);pointer-events:none}
+.stage-icon{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 9px;border:1px solid var(--line);border-radius:50%;color:var(--accent);background:var(--white)}
+.showcase-stages strong{display:block;color:var(--navy);font-size:clamp(1rem,1.5vw,1.15rem)}
+.showcase-stages p{font-size:.9375rem;margin:4px 0 0;color:var(--muted)}
+.showcase-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.showcase-project{max-width:440px;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 5px 16px rgba(17,46,79,.06)}
+.showcase-image{display:block;background:var(--bg);border-bottom:1px solid var(--line)}
+.showcase-image img{display:block;width:100%;height:auto;aspect-ratio:1882/911;object-fit:contain}
+.showcase-project-copy{padding:clamp(16px,2vw,24px)}
+.showcase-category{color:var(--accent);font-size:.8rem;font-weight:700}
+.showcase-project h3{color:var(--navy);font-size:1.3rem;margin:5px 0}
+.showcase-project p{margin:0 0 10px}
+.showcase-project-copy a{font-weight:650}
+.showcase-project-copy .icon{width:16px;height:16px}
+@media(max-width:760px){
+  .showcase-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .showcase-stages li:after{display:none}
+}
+@media(max-width:480px){
+  .website-showcase{padding:14px;border-radius:13px}
+  .showcase-stages{grid-template-columns:1fr;gap:12px}
+  .showcase-stages li{text-align:left;display:grid;grid-template-columns:40px 1fr;column-gap:10px;align-items:center}
+  .stage-icon{grid-row:1/3;width:38px;height:38px;margin:0}
+  .showcase-stages p{margin:0}
+}
+
+
+.website-faq{margin-block:clamp(24px,4vw,50px);padding:clamp(16px,2.5vw,32px);background:var(--bg);border:1px solid var(--line);border-radius:18px}
+.website-faq h2{text-align:center;color:var(--navy);font-size:clamp(1.6rem,3vw,2.5rem);margin:0 0 clamp(16px,2vw,24px)}
+.website-faq-list{display:grid;gap:10px}
+.website-faq-list details{border:1px solid var(--line);border-radius:10px;background:var(--white)}
+.website-faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:10px clamp(14px,2vw,22px);color:var(--navy);font-weight:650;cursor:pointer;list-style:none}
+.website-faq-list summary::-webkit-details-marker{display:none}
+.website-faq-list summary:after{content:"+";font-size:1.35rem;line-height:1;color:var(--accent);flex:none}
+.website-faq-list details[open] summary:after{content:"−"}
+.website-faq-list details[open]{border-color:var(--accent)}
+.website-faq-list summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.website-faq-list p{margin:0;padding:0 clamp(14px,2vw,22px) 15px;color:var(--muted);font-size:1rem;line-height:1.6}
+@media(max-width:600px){
+  .website-faq{padding:14px;border-radius:13px}
+  .website-faq-list summary{font-size:1rem}
+}
+
+.website-reviews{margin-block:clamp(24px,4vw,50px);padding:clamp(16px,2.5vw,32px);background:var(--bg);border:1px solid var(--line);border-radius:18px}
+.review-carousel{max-width:850px;margin-inline:auto;min-width:0}
+.review-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.review-track::-webkit-scrollbar{display:none}
+.review-track:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.review-card{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:clamp(20px,3vw,36px);background:var(--white)}
+.review-stars{color:var(--accent);display:flex;align-items:center;gap:10px;font-size:1rem}
+.review-stars span{font-size:clamp(1.3rem,2.5vw,1.8rem);letter-spacing:2px;line-height:1.3}
+.review-card p{font-size:clamp(1rem,1.7vw,1.2rem);line-height:1.65;margin:12px 0;color:var(--navy)}
+.review-card h3{font-size:1.15rem;margin:0 0 4px;color:var(--navy)}
+.review-card a{font-size:.95rem;font-weight:650}
+.review-card a .icon{width:16px;height:16px}
+.review-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.review-controls button{width:44px;height:44px;border:1px solid var(--accent);border-radius:50%;background:var(--white);color:var(--accent);cursor:pointer}
+.review-controls button:hover:not(:disabled){background:var(--navy);color:var(--white);border-color:var(--navy)}
+.review-controls button:disabled{opacity:.4;cursor:default}
+.review-position{font-size:.9rem;color:var(--muted)}
+@media(pointer:fine){
+  .review-track{cursor:grab}
+  .review-track.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+}
+@media(max-width:600px){.website-reviews{padding:14px;border-radius:13px}.review-card{padding:18px}}
+
+/* Private enquiry dashboard */
+.admin-page{min-height:100vh;background:var(--bg)}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.admin-top .brand{color:white}
+.admin-back{color:white;font-weight:650}
+.admin-wrap{padding-block:clamp(22px,4vw,44px) 56px}
+.admin-intro h1{font-size:clamp(32px,5vw,48px);margin:8px 0}
+.admin-intro p{margin:0}
+.admin-login{max-width:520px;margin-top:24px}
+.admin-login form{margin-top:18px}
+.admin-login .button{min-width:130px}
+.admin-notice{min-height:24px;margin:12px 0;color:var(--accent)}
+.admin-notice.is-error{color:#a12622}
+.admin-toolbar{display:grid;grid-template-columns:minmax(220px,1.4fr) minmax(180px,.8fr) auto auto;gap:12px;align-items:end;margin:24px 0 10px}
+.admin-toolbar label{margin:0;font-size:13px}
+.admin-toolbar input,.admin-toolbar select{min-height:44px;font-size:15px}
+.admin-toolbar>.button{min-height:44px;white-space:nowrap}
+.admin-count{font-size:14px;margin:10px 0}
+.admin-table-wrap{overflow:auto;background:var(--white);border:1px solid var(--line);border-radius:12px}
+.admin-table-wrap table{width:100%;min-width:850px;border-collapse:collapse;text-align:left}
+.admin-table-wrap th,.admin-table-wrap td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.admin-table-wrap th{background:#eaf2fa;color:var(--navy);font-size:13px;position:sticky;top:0}
+.admin-table-wrap td{font-size:14px;color:#41566e;max-width:310px;overflow-wrap:anywhere}
+.admin-table-wrap td strong,.admin-table-wrap td a{display:block;margin-bottom:3px}
+.admin-table-wrap td strong{color:var(--navy)}
+.admin-message-cell{white-space:pre-wrap}
+.admin-table-wrap select{min-width:145px;min-height:40px;margin:0;font-size:14px}
+.admin-empty{text-align:center;padding:22px;background:var(--white);border:1px solid var(--line);border-radius:12px}
+@media(max-width:850px){.admin-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-table-wrap table{min-width:760px}}
+@media(max-width:520px){.admin-top{min-height:66px}.admin-top .brand{font-size:16px}.admin-top .brandmark{width:38px;height:38px}.admin-toolbar{grid-template-columns:1fr}.admin-toolbar>.button{justify-content:center}.admin-wrap{padding-top:20px}}

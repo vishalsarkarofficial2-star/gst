@@ -44,8 +44,79 @@ if (menu && nav) {
   });
 }
 document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
+document.querySelectorAll('.review-carousel').forEach(carousel => {
+  const track = carousel.querySelector('.review-track');
+  const cards = Array.from(track.querySelectorAll('.review-card'));
+  const prev = carousel.querySelector('[data-review-prev]');
+  const next = carousel.querySelector('[data-review-next]');
+  const position = carousel.querySelector('.review-position');
+  const current = () => Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / (track.clientWidth || 1))));
+  const update = () => {
+    const index = current();
+    const label = (index + 1) + ' / ' + cards.length;
+    if (position.textContent !== label) position.textContent = label;
+    prev.disabled = index === 0;
+    next.disabled = index === cards.length - 1;
+  };
+  const go = index => {
+    const target = Math.max(0, Math.min(cards.length - 1, index));
+    track.scrollTo({left: target * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  };
+  prev.addEventListener('click', () => go(current() - 1));
+  next.addEventListener('click', () => go(current() + 1));
+  track.addEventListener('keydown', event => {
+    if (event.target !== track || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    go(current() + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  let drag = null;
+  track.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a,button')) return;
+    drag = {x: event.clientX, left: track.scrollLeft, active: false};
+  });
+  track.addEventListener('pointermove', event => {
+    if (!drag) return;
+    const distance = event.clientX - drag.x;
+    if (!drag.active && Math.abs(distance) > 5) {
+      drag.active = true;
+      track.classList.add('is-dragging');
+      track.setPointerCapture(event.pointerId);
+    }
+    if (drag.active) track.scrollLeft = drag.left - distance;
+  });
+  const finishDrag = () => {
+    if (!drag) return;
+    const active = drag.active;
+    const index = current();
+    drag = null;
+    track.classList.remove('is-dragging');
+    if (active) go(index);
+  };
+  track.addEventListener('pointerup', finishDrag);
+  track.addEventListener('pointercancel', finishDrag);
+  track.addEventListener('lostpointercapture', finishDrag);
+  track.addEventListener('pointerleave', () => { if (drag && !drag.active) drag = null; });
+  track.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+});
 document.querySelectorAll('.service-enquiry-form').forEach(enquiryForm => {
   const status = enquiryForm.querySelector('.enquiry-status');
+  const projectMessage = enquiryForm.elements.message;
+  if (projectMessage) {
+    let lastPlanMessage = '';
+    document.querySelectorAll('[data-website-plan]').forEach(link => {
+      link.addEventListener('click', () => {
+        const nextMessage = 'Website package: ' + link.dataset.websitePlan;
+        if (!projectMessage.value.trim() || projectMessage.value === lastPlanMessage) {
+          projectMessage.value = nextMessage;
+          lastPlanMessage = nextMessage;
+        } else if (!projectMessage.value.includes(nextMessage)) {
+          projectMessage.value += '\n' + nextMessage;
+        }
+      });
+    });
+  }
   const selectedPlan = enquiryForm.querySelector('.selected-plan');
   if (selectedPlan) {
     document.querySelectorAll('[data-gst-plan]').forEach(link => {
